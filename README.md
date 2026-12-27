@@ -27,7 +27,9 @@ interfacing, and practical embedded systems development.
 
 ### Day 01 - AVR Fundamentals
 
-**Status: In Progress**
+**Status: Completed**
+
+**Completion Date:** 27 December 2026
 
 - [x] Fixed-width integer data types
 - [x] Register configuration
@@ -35,9 +37,9 @@ interfacing, and practical embedded systems development.
 - [x] Alternating LEDs
 - [x] Bit shifting and masking
 - [x] Three-bit binary counter
-- [ ] Reading digital inputs
-- [ ] Push buttons and internal pull-up resistors
-- [ ] Button debouncing
+- [x] Reading digital inputs
+- [x] Push buttons and internal pull-up resistors
+- [x] Button debouncing
 
 ## Day 01 Practicals
 
@@ -106,10 +108,81 @@ Concepts covered:
 
 [Watch Hardware Demonstration](media/day01/binary_counter_demo.mp4)
 
+
+### 5. Push Button Controlled Built-in LED
+
+Control the built-in LED using a push button
+and direct AVR register manipulation.
+
+**Concepts covered:**
+
+- GPIO input and output configuration
+- Reading digital inputs using PINB
+- Internal pull-up resistors
+- Active-LOW input logic
+- Bit masking
+
+[Source Code](day01_Push_button_built-in_led/day01_Push_button_built-in_led.ino)
+
+### 6. Push Button LED Toggle
+
+Toggle the state of the built-in LED
+using a push button.
+
+**Concepts covered:**
+
+- Button state detection
+- Previous and current input states
+- Edge detection
+- Bitwise XOR
+- LED state toggling
+
+[Source Code](day01_Push_button_toggle_built-in_led/day01_Push_button_toggle_built-in_led.ino)
+
+### 7. Push Button LED Toggle with Software Debouncing
+
+Improve the push-button toggle implementation
+by using software debouncing to reduce unintended
+multiple triggers caused by mechanical switch bounce.
+
+**Concepts covered:**
+
+- Mechanical switch bouncing
+- Software debouncing
+- Reliable digital input processing
+- Button state management
+
+[Source Code](day01_Push_button_toggle_built-in_led_software_debouncing/day01_Push_button_toggle_built-in_led_software_debouncing.ino)
+
+#### Hardware Implementation
+
+The three push-button exercises use a shared
+Arduino Uno and breadboard circuit.
+
+| Built-in LED ON | Built-in LED OFF |
+|---|---|
+| ![LED ON](media/day01/push_button_led_on.jpg) | ![LED OFF](media/day01/push_button_led_off.jpg) |
+
+### Day 01 Learning Outcomes
+
+- Understanding fixed-width integer data types.
+- Configuring GPIO through DDR registers.
+- Controlling digital outputs through PORT registers.
+- Reading digital inputs through PIN registers.
+- Applying bitwise operations and bit masking.
+- Implementing binary counters.
+- Using internal pull-up resistors.
+- Understanding edge detection and software debouncing.
+- Testing embedded programs on physical hardware.
+- Maintaining source code using Git and GitHub.
+
 ## Hardware Testing
 
-The completed LED practicals have been implemented
-using a physical Arduino Uno and breadboard circuit.
+All Day 01 LED and push-button practicals were implemented
+and tested on a physical Arduino Uno (ATmega328P).
+
+Hardware photographs and demonstration media are available
+in the media/day01 directory.
 
 ## Author
 
