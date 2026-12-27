@@ -1,0 +1,13 @@
+# Compiled files
+*.exe
+*.o
+*.elf
+*.hex
+*.bin
+*.map
+
+# Local IDE settings
+.vscode/
+
+# Build directories
+build/
