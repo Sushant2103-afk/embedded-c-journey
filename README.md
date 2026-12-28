@@ -192,6 +192,8 @@ Arduino Uno and breadboard circuit.
 - [x] Bit masking using macros
 - [x] Modular GPIO programming
 - [x] Multiple LED pattern controller
+- [x] Multi-bit digital input reading
+- [x] Two-button GPIO decoder
 
 ### 1. Hardware-Assisted LED Toggling
 
@@ -284,6 +286,64 @@ and the sequence repeats continuously.
 ![LED Pattern Controller](media/day02/led_pattern_hardware.jpg)
 
 [Watch Hardware Demonstration](media/day02/led_pattern_demo.mp4)
+
+
+### 3. Two-Button GPIO Decoder
+
+Implemented a two-button input decoder that controls
+three LED outputs based on four possible input
+combinations using direct AVR register manipulation.
+
+#### Concepts Covered
+
+- Multi-bit digital input reading
+- Internal pull-up resistors
+- Active-LOW input logic
+- Bit shifting and masking
+- Input inversion
+- Switch-case based input decoding
+- Reusable LED pattern control functions
+
+#### Pin Configuration
+
+| Component | AVR Pin | Arduino Pin |
+|---|---|---|
+| Button 1 | PD2 | D2 |
+| Button 2 | PD3 | D3 |
+| LED 1 | PB0 | D8 |
+| LED 2 | PB1 | D9 |
+| LED 3 | PB2 | D10 |
+
+#### Input Decoding Logic
+
+```c
+uint8_t buttons = ((uint8_t)~PIND >> 2) & 0x03;
+```
+
+The input register is inverted to convert active-LOW
+button signals into active-HIGH logical values.
+
+The required bits are extracted using right shifting
+and bit masking.
+
+#### Truth Table
+
+| Button 1 | Button 2 | Decoded Value | LED Pattern |
+|---|---|---|---|
+| Released | Released | 0 | 000 |
+| Pressed | Released | 1 | 001 |
+| Released | Pressed | 2 | 010 |
+| Pressed | Pressed | 3 | 111 |
+
+[Source Code](day02_03_button_decoder/day02_03_button_decoder.ino)
+
+#### Hardware Implementation
+
+![Two-Button GPIO Decoder](media/day02/button_decoder_hardware.jpg)
+
+The circuit was implemented on a physical Arduino Uno
+using two push buttons and three external LEDs.
+
 
 ### Day 02 Learning Outcomes (So Far)
 
