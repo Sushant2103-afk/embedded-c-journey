@@ -176,6 +176,127 @@ Arduino Uno and breadboard circuit.
 - Testing embedded programs on physical hardware.
 - Maintaining source code using Git and GitHub.
 
+
+
+## Day 02 - Advanced GPIO Programming
+
+**Date:** 28 December 2026
+
+**Status: In Progress**
+
+### Learning Progress
+
+- [x] Hardware-assisted GPIO toggling
+- [x] AVR write-to-toggle mechanism
+- [x] Multi-bit register manipulation
+- [x] Bit masking using macros
+- [x] Modular GPIO programming
+- [x] Multiple LED pattern controller
+
+### 1. Hardware-Assisted LED Toggling
+
+Implemented built-in LED blinking using the AVR
+hardware GPIO write-to-toggle mechanism.
+
+Writing a logic 1 to PINB5 toggles the corresponding
+PORTB5 output latch.
+
+#### Concepts Covered
+
+- AVR PINB register
+- GPIO output latch
+- Hardware-assisted bit toggling
+- Direct register manipulation
+- Blocking software delays
+
+#### Configuration
+
+| Parameter | Value |
+|---|---|
+| Microcontroller | ATmega328P |
+| AVR Pin | PB5 |
+| Arduino Pin | D13 |
+| Toggle Interval | 500 ms |
+| Blink Period | Approximately 1 second |
+| Blink Frequency | Approximately 1 Hz |
+
+The GPIO hardware performs the output toggle,
+while timing is controlled using `_delay_ms()`.
+
+No hardware timer peripheral is used.
+
+[Source Code](day02_Hardware-basedLEDblinking/day02_Hardware-basedLEDblinking.ino)
+
+### 2. Multiple LED Pattern Controller
+
+Implemented a reusable three-LED pattern controller
+using direct AVR register manipulation.
+
+#### Concepts Covered
+
+- AVR `_BV()` macro
+- Multi-bit masking
+- Macro definitions
+- Bitwise AND, OR and NOT operations
+- Modular programming using functions
+- Preserving unrelated register bits
+- Reusable GPIO control logic
+
+#### Pin Configuration
+
+| LED Output | AVR Pin | Arduino Pin |
+|---|---|---|
+| LED 1 | PB0 | D8 |
+| LED 2 | PB1 | D9 |
+| LED 3 | PB2 | D10 |
+
+#### Masked Register Update
+
+```c
+#define LED_MASK (_BV(PB0) | _BV(PB1) | _BV(PB2))
+
+void setPattern(uint8_t pattern)
+{
+    PORTB = (PORTB & ~LED_MASK) | (pattern & LED_MASK);
+}
+```
+
+This operation updates the three selected GPIO bits
+without modifying unrelated PORTB bits.
+
+#### LED Pattern Sequence
+
+| Pattern | Binary | Output |
+|---|---|---|
+| 1 | 001 | LED 1 ON |
+| 2 | 010 | LED 2 ON |
+| 4 | 100 | LED 3 ON |
+| 7 | 111 | All LEDs ON |
+| 0 | 000 | All LEDs OFF |
+
+Each pattern is maintained for approximately 500 ms,
+and the sequence repeats continuously.
+
+[Source Code](day02_01_led_pattern/day02_01_led_pattern.ino)
+
+#### Hardware Implementation
+
+![LED Pattern Controller](media/day02/led_pattern_hardware.jpg)
+
+[Watch Hardware Demonstration](media/day02/led_pattern_demo.mp4)
+
+### Day 02 Learning Outcomes (So Far)
+
+- Understanding hardware-assisted GPIO toggling.
+- Manipulating multiple GPIO bits using a common mask.
+- Using AVR bit manipulation macros.
+- Preserving unrelated register bits.
+- Developing reusable GPIO control functions.
+- Implementing and testing multiple LED patterns
+  on physical hardware.
+
+
+
 ## Hardware Testing
 
 All Day 01 LED and push-button practicals were implemented
