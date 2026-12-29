@@ -181,16 +181,20 @@ Arduino Uno and breadboard circuit.
 ## Day 02 - Advanced GPIO Programming
 
 **Date:** 28 December 2026
+**Status: Completed**
 
-**Status: In Progress**
+**Completion Date:** 28 December 2026
 
 ### Learning Progress
 
 - [x] Hardware-assisted GPIO toggling
 - [x] AVR write-to-toggle mechanism
 - [x] Multi-bit register manipulation
-- [x] Bit masking using macros
+- [x] Bit shifting and masking
+- [x] AVR `_BV()` macro
 - [x] Modular GPIO programming
+- [x] Masked register updates
+- [x] Bitfield extraction
 - [x] Multiple LED pattern controller
 - [x] Multi-bit digital input reading
 - [x] Two-button GPIO decoder
@@ -345,15 +349,16 @@ The circuit was implemented on a physical Arduino Uno
 using two push buttons and three external LEDs.
 
 
-### Day 02 Learning Outcomes (So Far)
+### Day 02 Learning Outcomes
 
-- Understanding hardware-assisted GPIO toggling.
-- Manipulating multiple GPIO bits using a common mask.
-- Using AVR bit manipulation macros.
-- Preserving unrelated register bits.
-- Developing reusable GPIO control functions.
-- Implementing and testing multiple LED patterns
-  on physical hardware.
+- Implemented hardware-assisted GPIO toggling.
+- Manipulated multiple register bits using masks.
+- Used macros and reusable functions.
+- Preserved unrelated register bits.
+- Extracted and decoded multi-bit digital inputs.
+- Implemented a multiple LED pattern controller.
+- Implemented a two-button GPIO decoder.
+- Tested GPIO applications on physical hardware.
 
 
 
