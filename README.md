@@ -231,7 +231,7 @@ while timing is controlled using `_delay_ms()`.
 
 No hardware timer peripheral is used.
 
-[Source Code](day02_Hardware-basedLEDblinking/day02_Hardware-basedLEDblinking.ino)
+[Source Code](day02_01_hardware_led_toggle/day02_01_hardware_led_toggle.ino)
 
 ### 2. Multiple LED Pattern Controller
 
@@ -283,13 +283,13 @@ without modifying unrelated PORTB bits.
 Each pattern is maintained for approximately 500 ms,
 and the sequence repeats continuously.
 
-[Source Code](day02_01_led_pattern/day02_01_led_pattern.ino)
+[Source Code](day02_02_led_pattern/day02_02_led_pattern.ino)
 
 #### Hardware Implementation
 
 ![LED Pattern Controller](media/day02/led_pattern_hardware.jpg)
 
-[Watch Hardware Demonstration](media/day02/led_pattern_demo.mp4)
+[Watch Hardware Demonstration](media/day02/led_pattern_dem.mp4)
 
 
 ### 3. Two-Button GPIO Decoder
@@ -361,6 +361,67 @@ using two push buttons and three external LEDs.
 - Tested GPIO applications on physical hardware.
 
 
+
+## Day 03 - Pointers, Structures and Reusable LED Drivers
+
+**Date:** 30 December 2026
+**Practical Status:** Completed
+**Practical Completion Date:** 30 December 2026
+**Final Assessment:** Pending
+
+### Learning Progress
+
+- [x] Pointers and pointer arithmetic
+- [x] Array traversal through pointers
+- [x] Memory-mapped register access
+- [x] `volatile` and `const` qualifiers
+- [x] Structures and structure pointers
+- [x] Reusable hardware drivers
+- [ ] Final assessment
+
+### 1. Pointer-Based Built-in LED Blink
+
+Use pointers to the memory-mapped DDRB and PORTB registers
+to blink the Arduino Uno built-in LED on PB5 (D13).
+The register pointers are `volatile` because they access hardware.
+
+[Practical Folder](day03_01_pointer_blink/) · [Source Code](day03_01_pointer_blink/day03_01_pointer_blink.ino)
+
+#### Hardware Reference
+
+![Arduino Uno built-in LED hardware reference](media/day03/pointer_blink_hardware.jpg)
+
+### 2. Pointer-Based LED Patterns
+
+Traverse a `const` pattern array with pointer arithmetic and
+display the values on three external LEDs connected to PB0-PB2
+(D8-D10).
+
+[Practical Folder](day03_02_pointer_patterns/) · [Source Code](day03_02_pointer_patterns/day03_02_pointer_patterns.ino)
+
+#### Hardware Reference
+
+![Three external LED hardware reference](media/day03/pointer_led_patterns_hardware.jpg)
+
+### 3. Reusable LED Driver
+
+Define an LED structure with register pointers and a pin number.
+Pass structure pointers to reusable initialization, on and off
+functions, then traverse an array of three LEDs on PB0-PB2
+(D8-D10).
+
+[Practical Folder](day03_03_led_driver/) · [Source Code](day03_03_led_driver/day03_03_led_driver.ino)
+
+#### Hardware Reference
+
+The driver uses the same three-LED circuit shown above.
+
+![Shared three external LED hardware reference](media/day03/pointer_led_patterns_hardware.jpg)
+
+The Day 03 photographs are reused hardware references from
+previous days: the built-in LED photograph is from Day 01 and
+the three-LED circuit photograph is from Day 02. They are not
+photographs captured during Day 03.
 
 ## Hardware Testing
 
