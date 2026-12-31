@@ -365,9 +365,10 @@ using two push buttons and three external LEDs.
 ## Day 03 - Pointers, Structures and Reusable LED Drivers
 
 **Date:** 30 December 2026
-**Practical Status:** Completed
+**Status:** Completed
 **Practical Completion Date:** 30 December 2026
-**Final Assessment:** Pending
+**Assessment Completion Date:** 31 December 2026
+**Final Assessment:** 27/30 (90%) — Passed
 
 ### Learning Progress
 
