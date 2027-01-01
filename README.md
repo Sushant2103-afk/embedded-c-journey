@@ -378,7 +378,7 @@ using two push buttons and three external LEDs.
 - [x] `volatile` and `const` qualifiers
 - [x] Structures and structure pointers
 - [x] Reusable hardware drivers
-- [ ] Final assessment
+- [x] Final assessment
 
 ### 1. Pointer-Based Built-in LED Blink
 
@@ -424,13 +424,55 @@ previous days: the built-in LED photograph is from Day 01 and
 the three-LED circuit photograph is from Day 02. They are not
 photographs captured during Day 03.
 
+## Day 04 – Macros, Static Variables and Software Debouncing
+
+**Status:** Completed
+**Completion Date:** 1 January 2027
+**Final Assessment:** Completed
+
+### Topics Covered
+
+- [x] Preprocessor macros and macro safety
+- [x] SET_BIT, CLEAR_BIT, TOGGLE_BIT, READ_BIT and WRITE_BIT
+- [x] Macro-based GPIO operations
+- [x] Static local variables and variable lifetime
+- [x] Static constant arrays
+- [x] Persistent state between function calls
+- [x] Counter-based software debouncing
+
+### Practicals
+
+1. [Macro-Based GPIO Control](./day04_01_gpio_macros/)
+2. [Static LED Pattern Controller](./day04_02_static_patterns/)
+3. [Counter-Based Button Debouncing](./day04_03_button_debounce/)
+
+### Hardware Photographs
+
+[Day 04 Hardware Setup](./media/day04/)
+
+### Learning Outcomes
+
+- Develop reusable bit manipulation macros.
+- Maintain persistent state using static variables.
+- Implement reliable button debouncing.
+- Separate hardware control from application logic.
+- Improve firmware readability and reusability.
+
 ## Hardware Testing
 
-All Day 01 LED and push-button practicals were implemented
-and tested on a physical Arduino Uno (ATmega328P).
+All hardware practicals from Day 01 to Day 04
+were implemented and tested on a physical
+Arduino Uno (ATmega328P).
 
-Hardware photographs and demonstration media are available
-in the media/day01 directory.
+Hardware photographs and demonstration media:
+
+- [Day 01](media/day01/)
+- [Day 02](media/day02/)
+- [Day 03](media/day03/)
+- [Day 04](media/day04/)
+
+Day 03 uses hardware reference photographs
+from previous days.
 
 ## Author
 
